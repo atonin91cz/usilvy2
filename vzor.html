@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>U Silvy - Turistika v Itálii</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #1a4b8c;
+        --secondary-color: #d4af37;
+        --light-color: #f8f9fa;
+        --dark-color: #333;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--dark-color);
+        overflow-x: hidden;
+      }
+
+      /* Header a navigace */
+      .navbar {
+        background-color: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        padding: 15px 0;
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        color: var(--primary-color);
+        font-size: 1.8rem;
+      }
+
+      .nav-link {
+        font-weight: 500;
+        color: var(--dark-color) !important;
+        margin: 0 10px;
+        transition: color 0.3s;
+      }
+
+      .nav-link:hover {
+        color: var(--primary-color) !important;
+      }
+
+      .navbar-toggler {
+        border: none;
+        padding: 4px 8px;
+      }
+
+      .navbar-toggler:focus {
+        box-shadow: none;
+      }
+
+      /* Hero sekce */
+      .hero-section {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("https://images.unsplash.com/photo-1529260830199-42c24126f198?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1776&q=80")
+            no-repeat center center;
+        background-size: cover;
+        height: 80vh;
+        display: flex;
+        align-items: center;
+        color: white;
+        text-align: center;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .btn-primary-custom {
+        background-color: var(--secondary-color);
+        border: none;
+        padding: 12px 30px;
+        font-weight: 600;
+        border-radius: 30px;
+        transition: all 0.3s;
+        color: white;
+      }
+
+      .btn-primary-custom:hover {
+        background-color: #b8941f;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        color: white;
+      }
+
+      /* Sekce */
+      .section-padding {
+        padding: 80px 0;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 3rem;
+        color: var(--primary-color);
+        position: relative;
+      }
+
+      .section-title:after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background-color: var(--secondary-color);
+      }
+
+      /* About us */
+      .about-img {
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: transform 0.5s;
+      }
+
+      .about-img:hover {
+        transform: scale(1.03);
+      }
+
+      /* Guest book */
+      .testimonial-card {
+        background-color: white;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+        transition: transform 0.3s;
+        height: 100%;
+      }
+
+      .testimonial-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .testimonial-text {
+        font-style: italic;
+        margin-bottom: 20px;
+      }
+
+      .testimonial-author {
+        font-weight: 600;
+        color: var(--primary-color);
+      }
+
+      /* Stories */
+      .story-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        height: 100%;
+      }
+
+      .story-img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+
+      .story-card:hover .story-img {
+        transform: scale(1.1);
+      }
+
+      .story-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        color: white;
+        padding: 20px;
+      }
+
+      /* Kontakt */
+      .contact-info {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .contact-icon {
+        font-size: 2rem;
+        color: var(--primary-color);
+        margin-bottom: 15px;
+      }
+
+      .contact-form {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--dark-color);
+        color: white;
+        padding: 50px 0 20px;
+      }
+
+      .footer-links a {
+        color: #ccc;
+        text-decoration: none;
+        margin-right: 15px;
+        transition: color 0.3s;
+        display: inline-block;
+        margin-bottom: 8px;
+      }
+
+      .footer-links a:hover {
+        color: var(--secondary-color);
+      }
+
+      .social-icons a {
+        color: white;
+        font-size: 1.2rem;
+        margin-right: 15px;
+        transition: color 0.3s;
+      }
+
+      .social-icons a:hover {
+        color: var(--secondary-color);
+      }
+
+      /* Animace */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s, transform 0.8s;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Nové styly pro příběh Silvy */
+      .silvia-story {
+        background: linear-gradient(135deg, #1a4b8c 0%, #2c6ab8 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 40px;
+        margin: 40px 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .silvia-img {
+        border-radius: 50%;
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        border: 5px solid var(--secondary-color);
+        margin: 0 auto 20px;
+        display: block;
+      }
+
+      .location-badge {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: 600;
+        display: inline-block;
+        margin: 10px 0;
+      }
+
+      /* Sekce služeb */
+      .service-card {
+        background-color: white;
+        border-radius: 10px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+        height: 100%;
+        margin-bottom: 30px;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .service-icon {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+      }
+
+      /* Call to action */
+      .cta-section {
+        background: linear-gradient(
+            rgba(26, 75, 140, 0.9),
+            rgba(26, 75, 140, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1529260830199-42c24126f198?ixlib=rb-4.0.3&auto=format&fit=crop&w=1776&q=80")
+            no-repeat center center;
+        background-size: cover;
+        color: white;
+        text-align: center;
+        padding: 80px 0;
+      }
+
+      /* Responsive úpravy */
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1.2rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .silvia-story {
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigace -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <i class="fas fa-umbrella-beach me-2"></i>U Silvy
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#home">Domů</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">O nás</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#services">Služby</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#guest-book">Knižka hostů</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#stories">Příběhy</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Kontakt</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Home/Hero sekce -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <h1 class="hero-title">Objevte krásy jižní Itálie</h1>
+            <p class="hero-subtitle">
+              Autentické zážitky z Tropea a okolí s místní průvodkyní
+            </p>
+            <a href="#about" class="btn btn-primary-custom">Zjistit více</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="section-padding">
+      <div class="container">
+        <h2 class="section-title text-center">O nás</h2>
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4">
+            <img
+              src="https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1794&q=80"
+              alt="About Us"
+              class="img-fluid about-img"
+            />
+          </div>
+          <div class="col-lg-6">
+            <h3 class="mb-4">Naše vášeň pro italskou kulturu</h3>
+            <p class="mb-4">
+              Jsme skupina nadšenců, kteří milují Itálii a její bohatou kulturu,
+              historii a gastronomii. Naše mise je sdílet tuto lásku s vámi
+              prostřednictvím autentických zážitků, které vás zavedou za hranice
+              běžného turismu.
+            </p>
+            <p class="mb-4">
+              S více než 10 lety zkušeností v oboru jsme vytvořili sít lokálních
+              průvodců a partnerů, kteří nám pomáhají vytvářet nezapomenutelné
+              zážitky pro naše klienty.
+            </p>
+            <a href="#contact" class="btn btn-primary-custom"
+              >Kontaktujte nás</a
+            >
+          </div>
+        </div>
+
+        <!-- Příběh Silvy -->
+        <div class="row mt-5">
+          <div class="col-12">
+            <div class="silvia-story">
+              <div class="row align-items-center">
+                <div class="col-lg-3 text-center">
+                  <img
+                    src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                    alt="Silvia"
+                    class="silvia-img"
+                  />
+                  <h4>Silvia</h4>
+                  <div class="location-badge">Tropea & Parghelia</div>
+                </div>
+                <div class="col-lg-9">
+                  <h3>Můj příběh</h3>
+                  <p>
+                    Jsem Silvia a již více než 15 let žiji v nádherném regionu
+                    Kalábrie v jižní Itálii. Pocházím z České republiky, ale
+                    Itálie se stala mým domovem. Bydlím v malebném městečku
+                    Parghelia nedaleko proslulého Tropea, které je známé svými
+                    úchvatnými plážemi a tyrkysovým mořem.
+                  </p>
+                  <p>
+                    Mé zkušenosti s životem v Itálii a láska k této zemi mě
+                    přivedly k myšlence pomáhat českým a slovenským turistům
+                    objevovat pravou Itálii - tu, kterou běžní turisté často
+                    míjejí. Zvu vás na nezapomenutelné zážitky plné autentické
+                    italské atmosféry, výborného jídla a poznání místních
+                    tradic.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section-padding bg-light">
+      <div class="container">
+        <h2 class="section-title text-center">Naše služby</h2>
+        <div class="row">
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card fade-in">
+              <div class="service-icon">
+                <i class="fas fa-map-marked-alt"></i>
+              </div>
+              <h4>Průvodcovské služby</h4>
+              <p>
+                Osobní průvodce po nejkrásnějších místech jižní Itálie s důrazem
+                na autentické zážitky.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card fade-in">
+              <div class="service-icon">
+                <i class="fas fa-utensils"></i>
+              </div>
+              <h4>Gastronomické zážitky</h4>
+              <p>
+                Ochutnávky místních specialit, návštěvy vinných sklípků a
+                tradičních restaurací.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card fade-in">
+              <div class="service-icon">
+                <i class="fas fa-suitcase-rolling"></i>
+              </div>
+              <h4>Organizace výletů</h4>
+              <p>
+                Kompletní plánování a zajištění výletů po Kalábrii a okolních
+                regionech.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card fade-in">
+              <div class="service-icon">
+                <i class="fas fa-home"></i>
+              </div>
+              <h4>Ubytování</h4>
+              <p>
+                Doporučení a zprostředkování kvalitního ubytování v blízkosti
+                Tropea a Parghelie.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card fade-in">
+              <div class="service-icon">
+                <i class="fas fa-car"></i>
+              </div>
+              <h4>Dopravní služby</h4>
+              <p>Zajištění transferů z letiště a dopravy během pobytu.</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="service-card fade-in">
+              <div class="service-icon">
+                <i class="fas fa-language"></i>
+              </div>
+              <h4>Jazykové zprostředkování</h4>
+              <p>Pomoc s komunikací v italštině při jednání s místními.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guest Book -->
+    <section id="guest-book" class="section-padding">
+      <div class="container">
+        <h2 class="section-title text-center">Knižka hostů</h2>
+        <div class="row">
+          <div class="col-lg-4 col-md-6">
+            <div class="testimonial-card fade-in">
+              <p class="testimonial-text">
+                "Nejlepší dovolená mého života! Průvodce byl výborný, jídlo
+                úžasné a místa, která jsme navštívili, byla dechberoucí. Určitě
+                se vrátíme!"
+              </p>
+              <p class="testimonial-author">- Jana Nováková</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="testimonial-card fade-in">
+              <p class="testimonial-text">
+                "Perfektně zorganizovaný zájezd. Všechno klapalo jako hodinky.
+                Oceňuji individuální přístup a flexibilitu při plánování
+                programu."
+              </p>
+              <p class="testimonial-author">- Petr Svoboda</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="testimonial-card fade-in">
+              <p class="testimonial-text">
+                "Itálie je nádherná země, ale s tímto průvodcem jsme viděli
+                místa, která bychom sami nikdy nenašli. Skvělý zážitek pro celou
+                rodinu!"
+              </p>
+              <p class="testimonial-author">- Marie Kovářová</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stories -->
+    <section id="stories" class="section-padding bg-light">
+      <div class="container">
+        <h2 class="section-title text-center">Příběhy z Itálie</h2>
+        <div class="row">
+          <div class="col-lg-4 col-md-6">
+            <div class="story-card fade-in">
+              <img
+                src="https://images.unsplash.com/photo-1597043857980-80ad5b6d6ec7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80"
+                alt="Tropea"
+                class="story-img"
+              />
+              <div class="story-content">
+                <h4>Tropea - Perla Tyrhénského moře</h4>
+                <p>Objevte kouzlo tohoto malebného městečka na útesu</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="story-card fade-in">
+              <img
+                src="https://images.unsplash.com/photo-1603712610496-5368a70c7c80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80"
+                alt="Kalábrie"
+                class="story-img"
+              />
+              <div class="story-content">
+                <h4>Skryté pláže Kalábrie</h4>
+                <p>Místa, kam se dostane jen málokdo</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="story-card fade-in">
+              <img
+                src="https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80"
+                alt="Gastronomie"
+                class="story-img"
+              />
+              <div class="story-content">
+                <h4>Chuť jižní Itálie</h4>
+                <p>Gastronomické speciality, které si zamilujete</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
+            <h2 class="mb-4">Připraveni na nezapomenutelnou dovolenou?</h2>
+            <p class="mb-4">
+              Kontaktujte mě a společně naplánujeme vaši vysněnou cestu do
+              Itálie.
+            </p>
+            <a href="#contact" class="btn btn-primary-custom btn-lg"
+              >Kontaktovat nyní</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section-padding">
+      <div class="container">
+        <h2 class="section-title text-center">Kontakt</h2>
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="contact-info">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <h4>Adresa</h4>
+              <p>Parghelia<br />Tropea, Kalábrie, Itálie</p>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="contact-info">
+              <div class="contact-icon">
+                <i class="fas fa-phone"></i>
+              </div>
+              <h4>Telefon</h4>
+              <p>+39 123 456 789</p>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="contact-info">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <h4>Email</h4>
+              <p>silvia@usilvy.it</p>
+            </div>
+          </div>
+        </div>
+        <div class="row justify-content-center mt-5">
+          <div class="col-lg-8">
+            <div class="contact-form fade-in">
+              <form>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Jméno"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <input
+                      type="email"
+                      class="form-control"
+                      placeholder="Email"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Předmět"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <textarea
+                    class="form-control"
+                    rows="5"
+                    placeholder="Zpráva"
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary-custom">
+                  Odeslat zprávu
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6">
+            <h5><i class="fas fa-umbrella-beach me-2"></i>U Silvy</h5>
+            <p>
+              Objevte s námi krásy jižní Itálie. Nabízíme autentické zážitky a
+              nezapomenutelné cestovatelské okamžiky v Tropea a okolí.
+            </p>
+          </div>
+          <div class="col-lg-3">
+            <h5>Rychlé odkazy</h5>
+            <div class="footer-links">
+              <a href="#home">Domů</a><br />
+              <a href="#about">O nás</a><br />
+              <a href="#services">Služby</a><br />
+              <a href="#guest-book">Knižka hostů</a><br />
+              <a href="#stories">Příběhy</a><br />
+              <a href="#contact">Kontakt</a>
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <h5>Sledujte nás</h5>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-tiktok"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+        <hr class="mt-4 mb-4" />
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <p>&copy; 2025 U Silvy. Všechna práva vyhrazena.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Jednoduchá animace při scrollování
+      document.addEventListener("DOMContentLoaded", function () {
+        const fadeElements = document.querySelectorAll(".fade-in");
+
+        const fadeInOnScroll = function () {
+          fadeElements.forEach((element) => {
+            const elementTop = element.getBoundingClientRect().top;
+            const elementVisible = 150;
+
+            if (elementTop < window.innerHeight - elementVisible) {
+              element.classList.add("visible");
+            }
+          });
+        };
+
+        // Spustit při načtení stránky
+        fadeInOnScroll();
+
+        // Spustit při scrollování
+        window.addEventListener("scroll", fadeInOnScroll);
+
+        // Hladký scroll pro navigační odkazy
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute("href");
+            if (targetId === "#") return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              // Zavření navigace na mobilních zařízeních po kliknutí na odkaz
+              const navbarToggler = document.querySelector(".navbar-toggler");
+              const navbarCollapse = document.querySelector(".navbar-collapse");
+
+              if (navbarToggler && !navbarCollapse.classList.contains("show")) {
+                // Navigace je již zavřená, jen scrollujeme
+                window.scrollTo({
+                  top: targetElement.offsetTop - 70,
+                  behavior: "smooth",
+                });
+              } else {
+                // Navigace je otevřená, zavřeme ji a pak scrollujeme
+                navbarToggler.click();
+
+                // Počkáme na zavření navigace a pak scrollujeme
+                setTimeout(() => {
+                  window.scrollTo({
+                    top: targetElement.offsetTop - 70,
+                    behavior: "smooth",
+                  });
+                }, 300);
+              }
+            }
+          });
+        });
+
+        // Změna vzhledu navigace při scrollování
+        window.addEventListener("scroll", function () {
+          const navbar = document.querySelector(".navbar");
+          if (window.scrollY > 50) {
+            navbar.classList.add("navbar-scrolled");
+          } else {
+            navbar.classList.remove("navbar-scrolled");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
